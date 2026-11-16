@@ -8,6 +8,10 @@ No build step, no dependencies, no network requests. One HTML file, two self-hos
 index.html                  the entire app (HTML + CSS + JS)
 fonts/inter.woff2           UI typeface (variable, self-hosted)
 fonts/jetbrains-mono.woff2  code typeface (variable, self-hosted)
+og.png                      1200x630 social preview image
+apple-touch-icon.png        180x180 home screen icon
+robots.txt                  crawler rules
+sitemap.xml                 single URL sitemap
 scripts/server.js           optional static server for local / LAN hosting
 scripts/start-hidden.vbs    launches that server with no console window
 scripts/serve.cmd           start the scheduled task and open the page
@@ -18,12 +22,12 @@ scripts/stop.cmd            stop the local server
 
 Open the page and paste either:
 
-- a **base32 secret** — `JBSWY3DPEHPK3PXP`
-- an **`otpauth://` URI** — `otpauth://totp/GitHub:you?secret=...&digits=6&period=30&algorithm=SHA1`
+- a **base32 secret**: `JBSWY3DPEHPK3PXP`
+- an **`otpauth://` URI**: `otpauth://totp/GitHub:you?secret=...&digits=6&period=30&algorithm=SHA1`
 
-The code refreshes automatically. The key is stored only in this browser's `localStorage` — it is never sent anywhere.
+The code refreshes automatically. The key is stored only in this browser's `localStorage`. It is never sent anywhere.
 
-Supported parameters from `otpauth` URIs: `secret`, `digits` (4–10), `period` (10–120s), `algorithm` (`SHA1` / `SHA256` / `SHA512`), and the label/issuer shown as the title.
+Supported parameters from `otpauth` URIs: `secret`, `digits` (4-10), `period` (10-120s), `algorithm` (`SHA1` / `SHA256` / `SHA512`), and the label/issuer shown as the title.
 
 ## Host it
 
@@ -36,7 +40,7 @@ Supported parameters from `otpauth` URIs: `secret`, `digits` (4–10), `period` 
 
 `.vercelignore` keeps `scripts/`, `README.md`, `LICENSE` and `package.json` out of the deployment, so only `index.html` + `fonts/` are published.
 
-Any static host works the same way (Netlify, Cloudflare Pages, GitHub Pages) — the site is just `index.html` next to `fonts/`.
+Any static host works the same way (Netlify, Cloudflare Pages, GitHub Pages), the site is just `index.html` next to `fonts/`.
 
 ### Local / LAN (Windows)
 
@@ -53,7 +57,7 @@ The included scheduled task setup:
 
 Devices on the same network reach it at `http://<this-pc-lan-ip>/`.
 
-> **HTTPS or localhost is required.** The code is generated with `crypto.subtle`, which browsers only expose in a secure context. A public plain-HTTP URL will show "Needs localhost or https". `http://127.0.0.1` and `http://localhost` count as secure; `http://192.168.x.x` does not work in Chrome for WebCrypto — use a host with TLS for phones.
+> **HTTPS or localhost is required.** The code is generated with `crypto.subtle`, which browsers only expose in a secure context. A public plain-HTTP URL will show "Needs localhost or https". `http://127.0.0.1` and `http://localhost` count as secure. `http://192.168.x.x` does not work in Chrome for WebCrypto, so use a host with TLS for phones.
 
 ## How it works
 
@@ -67,7 +71,8 @@ Devices on the same network reach it at `http://<this-pc-lan-ip>/`.
 - Verified against the RFC 6238 test vectors and cross-checked against Node's `crypto` HMAC.
 - Works offline once loaded.
 - `index.html` is the whole application; there is nothing to compile.
+- `og.png`, the canonical link and the `og:` / `twitter:` image tags all point at `https://2fa.flowless.lol/`. Moving to another domain means editing those absolute URLs in `<head>`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

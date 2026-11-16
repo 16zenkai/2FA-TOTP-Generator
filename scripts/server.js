@@ -15,8 +15,11 @@ const TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
+
+const STATIC = new Set(['/', '/index.html', '/og.png', '/apple-touch-icon.png', '/robots.txt', '/sitemap.xml']);
 
 const server = http.createServer((req, res) => {
   let pathname = '/';
@@ -27,7 +30,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const allowed = pathname === '/' || pathname === '/index.html' || /^\/fonts\/[\w.-]+\.woff2$/.test(pathname);
+  const allowed = STATIC.has(pathname) || /^\/fonts\/[\w.-]+\.woff2$/.test(pathname);
   if (!allowed) {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
     return;
