@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+deploy/
+vercel-upload/
+*.log
+*.tmp
+.vercel-token.txt
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store

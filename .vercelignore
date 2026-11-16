@@ -1,0 +1,7 @@
+scripts/
+README.md
+LICENSE
+package.json
+.gitignore
+.gitattributes
+.vercelignore
