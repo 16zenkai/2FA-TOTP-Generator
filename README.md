@@ -71,7 +71,7 @@ Devices on the same network reach it at `http://<this-pc-lan-ip>/`.
 - Verified against the RFC 6238 test vectors and cross-checked against Node's `crypto` HMAC.
 - Works offline once loaded.
 - `index.html` is the whole application; there is nothing to compile.
-- `og.png`, the canonical link and the `og:` / `twitter:` image tags all point at `https://2fa.flowless.lol/`. Moving to another domain means editing those absolute URLs in `<head>`.
+- The canonical link, `og:url`, `og:image`, `twitter:image`, `robots.txt` and `sitemap.xml` all use `https://2fa-zenkai.vercel.app/`. If the site moves to another domain, change those five absolute URLs in `<head>` plus those two files.
 
 ## License
 

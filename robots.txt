@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://2fa.flowless.lol/sitemap.xml
+Sitemap: https://2fa-zenkai.vercel.app/sitemap.xml
