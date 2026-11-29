@@ -10,6 +10,7 @@ fonts/inter.woff2           UI typeface (variable, self-hosted)
 fonts/jetbrains-mono.woff2  code typeface (variable, self-hosted)
 og.png                      1200x630 social preview image
 apple-touch-icon.png        180x180 home screen icon
+favicon.svg                 vector SVG favicon
 robots.txt                  crawler rules
 sitemap.xml                 single URL sitemap
 scripts/server.js           optional static server for local / LAN hosting

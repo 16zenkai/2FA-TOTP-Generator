@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0c0d">
+<meta name="theme-color" content="#06090e">
 <title>2FA TOTP Generator</title>
 <meta name="description" content="Generate two-factor authentication codes in your browser.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://2fa-zenkai.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c0d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234ee0a3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2FA TOTP Generator">
@@ -46,18 +46,18 @@
   }
 
   :root{
-    --bg:#0a0c0d;
-    --card:#111617;
-    --line:#25302f;
-    --line-soft:#1b2322;
-    --fg:#f3f8f6;
-    --dim:#9aa8a5;
-    --accent:#4ee0a3;
-    --accent-2:#63d2e6;
-    --ink:#04241a;
-    --track:#253130;
-    --warn:#f6c177;
-    --bad:#ff7b72;
+    --bg:#06090e;
+    --card:#0d1522;
+    --line:#1c2738;
+    --line-soft:#131d2b;
+    --fg:#f1f5f9;
+    --dim:#8da0b8;
+    --accent:#2aabfe;
+    --accent-2:#56c0fe;
+    --ink:#051424;
+    --track:#172335;
+    --warn:#f59e0b;
+    --bad:#f87171;
     --ring-size:66px;
   }
   *{box-sizing:border-box}
@@ -65,8 +65,8 @@
   body{
     margin:0;padding:24px;
     background:
-      radial-gradient(1100px 640px at 50% -18%, rgba(78,224,163,.13), transparent 62%),
-      radial-gradient(760px 480px at 88% 112%, rgba(99,210,230,.07), transparent 66%),
+      radial-gradient(1100px 640px at 50% -18%, rgba(42,171,254,.15), transparent 62%),
+      radial-gradient(760px 480px at 88% 112%, rgba(14,165,233,.08), transparent 66%),
       var(--bg);
     color:var(--fg);
     font-family:"Inter",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -80,11 +80,11 @@
     width:min(100%,424px);
     padding:36px 34px 28px;
     border-radius:22px;
-    border:1px solid rgba(255,255,255,.075);
+    border:1px solid rgba(255,255,255,.08);
     background:
       linear-gradient(150deg, rgba(255,255,255,.055), rgba(255,255,255,0) 42%),
-      radial-gradient(130% 90% at 50% -10%, rgba(78,224,163,.08), transparent 58%),
-      rgba(18,24,25,.70);
+      radial-gradient(130% 90% at 50% -10%, rgba(42,171,254,.10), transparent 58%),
+      rgba(13,21,34,.72);
     -webkit-backdrop-filter:blur(20px) saturate(125%);
     backdrop-filter:blur(20px) saturate(125%);
     box-shadow:
@@ -95,7 +95,7 @@
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
     .card{
       background:
-        radial-gradient(130% 90% at 50% -10%, rgba(78,224,163,.07), transparent 58%),
+        radial-gradient(130% 90% at 50% -10%, rgba(42,171,254,.08), transparent 58%),
         var(--card);
     }
   }
@@ -119,10 +119,10 @@
     text-align:center;
     color:#fff;
     user-select:all;cursor:text;
-    text-shadow:0 0 34px rgba(78,224,163,.14);
+    text-shadow:0 0 34px rgba(42,171,254,.18);
   }
   .code.long{font-size:clamp(1.9rem,8.6vw,2.85rem);letter-spacing:0}
-  .code.empty{color:#61706d;font-weight:600;text-shadow:none}
+  .code.empty{color:#4d5d73;font-weight:600;text-shadow:none}
   .code.bad{
     font-family:"Inter",sans-serif;font-size:17px;font-weight:600;
     letter-spacing:0;color:var(--bad);text-shadow:none;
@@ -161,18 +161,18 @@
     font:inherit;font-size:15px;font-weight:600;
     border:0;border-radius:12px;
     color:var(--ink);
-    background:linear-gradient(180deg,#5cecae,#3fd494);
+    background:linear-gradient(180deg,#35b6ff,#1b96f8);
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.42),
       inset 0 -1px 0 rgba(0,0,0,.10),
-      0 10px 24px -10px rgba(78,224,163,.55);
+      0 10px 24px -10px rgba(42,171,254,.55);
     cursor:pointer;
     transition:filter .15s,transform .12s,box-shadow .15s,background .15s;
   }
   button.copy:hover{filter:brightness(1.05)}
   button.copy:active{transform:translateY(1px)}
   button.copy.copied{
-    background:linear-gradient(180deg,#4fe0a2,#31c489);
+    background:linear-gradient(180deg,#2aabfe,#0284c7);
     animation:pop .36s ease-out;
   }
   button.copy svg{width:17px;height:17px;flex:none}
@@ -197,19 +197,19 @@
     width:100%;
     font:inherit;font-size:14px;
     color:var(--fg);
-    background:rgba(11,15,16,.62);
+    background:rgba(10,16,28,.65);
     border:1px solid var(--line);
     border-radius:12px;
     padding:12px 13px;
     outline:none;
     transition:border-color .15s,box-shadow .15s,background .15s;
   }
-  input::placeholder{color:#7d8b88}
-  input:hover{border-color:#2e3a38}
+  input::placeholder{color:#64748b}
+  input:hover{border-color:#26354a}
   input:focus{
-    background:rgba(13,19,20,.85);
+    background:rgba(12,20,35,.88);
     border-color:var(--accent);
-    box-shadow:0 0 0 3px rgba(78,224,163,.16);
+    box-shadow:0 0 0 3px rgba(42,171,254,.18);
   }
 
   .meta{
@@ -247,8 +247,8 @@
     <svg viewBox="0 0 72 72">
       <defs>
         <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#4ee0a3"></stop>
-          <stop offset="1" stop-color="#63d2e6"></stop>
+          <stop offset="0" stop-color="#38bdf8"></stop>
+          <stop offset="1" stop-color="#1d9bf0"></stop>
         </linearGradient>
       </defs>
       <circle class="track" cx="36" cy="36" r="30"></circle>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="brandBlue" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16 2.5L27 6.8V15.5C27 22.5 22.3 28.2 16 29.5C9.7 28.2 5 22.5 5 15.5V6.8L16 2.5ZM16 11C17.77 11 19.2 12.43 19.2 14.2C19.2 15.48 18.45 16.58 17.38 17.08L17.85 20.95C17.92 21.53 17.47 22 16.88 22H15.12C14.53 22 14.08 21.53 14.15 20.95L14.62 17.08C13.55 16.58 12.8 15.48 12.8 14.2C12.8 12.43 14.23 11 16 11Z" fill="url(#brandBlue)"/>
+</svg>

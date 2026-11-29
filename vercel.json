@@ -13,7 +13,7 @@
       ]
     },
     {
-      "source": "/(og.png|apple-touch-icon.png)",
+      "source": "/(og.png|apple-touch-icon.png|favicon.svg)",
       "headers": [
         {
           "key": "Cache-Control",
